@@ -1,0 +1,14 @@
+# Repo furniture that is not part of the site.
+#
+# Cloudflare *Workers* static assets reads this file from the root of the assets
+# directory and honours it. Pages direct upload does not — it accepts the file
+# and silently ignores it, which is how README.md, CLAUDE.md and test/ once ended
+# up published on the live site.
+.assetsignore
+.gitignore
+.git
+.wrangler
+wrangler.jsonc
+deploy.sh
+test
+*.md

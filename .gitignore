@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.log
+
+# Wrangler's local cache. Created by deploy.sh and machine-specific — it also
+# records the Cloudflare account id and the account's display name, which is
+# derived from an email address, so it must not be committed to a public repo.
+.wrangler/

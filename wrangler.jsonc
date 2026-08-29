@@ -1,0 +1,25 @@
+{
+  // Assets-only Worker: there is no `main`, because there is no server-side
+  // code — Cloudflare serves the six static files directly. Verified with
+  // `wrangler deploy --dry-run`, which accepts the config with no Worker script.
+  "name": "aws-saa",
+  "compatibility_date": "2026-08-29",
+
+  // Runs before every deploy, locally and in Workers Builds. There is nothing
+  // to compile — this is the check gate, placed here rather than in the
+  // dashboard so it lives in the repo and cannot drift. Node, not jsc, because
+  // Cloudflare's build environment is Linux; the scripts run under both.
+  "build": {
+    "command": "node test/data.js && node test/smoke.js"
+  },
+  "assets": {
+    // The repo root is the site root, so what to *exclude* lives in
+    // .assetsignore next to this file.
+    "directory": ".",
+    // Unmatched paths must 404. This app is a single HTML page with no
+    // client-side routing, so the single-page-application fallback would only
+    // serve index.html with a 200 for every typo and every probe of a file that
+    // was correctly excluded.
+    "not_found_handling": "none"
+  }
+}

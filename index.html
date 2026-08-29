@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Solutions Architect – Associate</title>
+<meta name="description" content="Study notes, practice questions and decision flashcards for the AWS Certified Solutions Architect – Associate exam (SAA-C03).">
+<!-- Matches --bg in styles.css, so a mobile browser's chrome does not sit a pale
+     bar above a dark page. Two values, because the viewer's theme is a media
+     query here; the in-page toggle does not change these. -->
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand"><span class="brand-mark">◭</span> Solutions Architect</span>
+  <button id="theme-toggle" class="ghost" type="button" aria-label="Switch colour theme">Theme</button>
+</header>
+
+<main>
+
+  <!-- ─────────────────────────  intro  ───────────────────────── -->
+  <section id="intro">
+    <h1>AWS Certified Solutions<br>Architect – Associate</h1>
+    <p class="lede">
+      SAA-C03 is 65 questions in 130 minutes, scored 100–1000 with a <strong>720 to pass</strong>.
+      Almost every question is a scenario: a workload, a constraint, and four services that would
+      all technically work. What it rewards is knowing <em>which one the constraint points at</em> —
+      and constraints on this exam are specific, so the trick is reading for the words that
+      eliminate. Read the notes, drill the questions, and use the flashcards for the
+      service-versus-service calls that make the rest fast.
+    </p>
+
+    <div class="filters">
+      <label for="domain-filter">Domain
+        <select id="domain-filter"></select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="shuffle" checked> Shuffle the order
+      </label>
+    </div>
+
+    <div class="modes">
+      <button class="mode-card" type="button" data-mode="learn">
+        <span class="mode-name">Study notes</span>
+        <span class="mode-count" id="count-learn"></span>
+        <span class="mode-desc">
+          Exam-shaped explanations of each design decision, with the numbers that actually get
+          tested and the distinction the question writers lean on.
+        </span>
+      </button>
+      <button class="mode-card" type="button" data-mode="quiz">
+        <span class="mode-name">Practice questions</span>
+        <span class="mode-count" id="count-quiz"></span>
+        <span class="mode-desc">
+          Scenario questions in exam format, single and multiple response, with the reasoning
+          behind every distractor.
+        </span>
+      </button>
+      <button class="mode-card" type="button" data-mode="cards">
+        <span class="mode-name">Flashcards</span>
+        <span class="mode-count" id="count-cards"></span>
+        <span class="mode-desc">
+          A requirement, then the service that meets it — and the neighbouring service the
+          wording would have to change to reach.
+        </span>
+      </button>
+    </div>
+
+    <h3>Coverage</h3>
+    <ul class="domain-legend" id="intro-domains"></ul>
+
+    <p class="hint">
+      Questions: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to pick,
+      <kbd>Enter</kbd> to submit and advance. Flashcards: <kbd>Space</kbd> to flip, then
+      <kbd>Y</kbd> or <kbd>N</kbd>. Notes: <kbd>←</kbd> <kbd>→</kbd> to move between topics.
+    </p>
+  </section>
+
+  <!-- ─────────────────────────  study notes: contents  ───────────────────────── -->
+  <section id="learn" hidden>
+    <h2>Study notes</h2>
+    <p class="lede" id="learn-lede"></p>
+    <div id="contents"></div>
+    <div class="grade">
+      <button id="learn-start" class="primary" type="button">Start reading</button>
+      <button id="learn-home" class="secondary" type="button">Back to the start</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  study notes: reader  ───────────────────────── -->
+  <section id="reader" hidden>
+    <div class="progress" id="reader-progress" aria-hidden="true"></div>
+
+    <p class="meta">
+      <span id="reader-counter"></span>
+      <span class="domain-tag" id="reader-domain"></span>
+      <span class="timer" id="reader-minutes"></span>
+    </p>
+
+    <h2 id="reader-title"></h2>
+    <div class="prose" id="reader-body"></div>
+
+    <h3>What the exam tests</h3>
+    <ul class="facts" id="reader-facts"></ul>
+
+    <div class="explain" id="reader-trap" hidden>
+      <p class="trap-label">Easily confused</p>
+      <div id="reader-trap-body"></div>
+    </div>
+
+    <p class="source" id="reader-source"></p>
+
+    <div class="grade">
+      <button id="reader-prev" class="secondary" type="button">← Previous</button>
+      <button id="reader-next" class="primary" type="button">Mark read &amp; continue →</button>
+      <button id="reader-contents" class="secondary" type="button">Contents</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  practice questions  ───────────────────────── -->
+  <section id="quiz" hidden>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <p class="meta">
+      <span id="counter"></span>
+      <span class="domain-tag" id="domain"></span>
+      <span class="pick-tag" id="pick-tag" hidden></span>
+    </p>
+
+    <h2 id="question"></h2>
+    <pre class="snippet" id="snippet" hidden></pre>
+
+    <ol class="options" id="options"></ol>
+
+    <p class="submit-row" id="submit-row" hidden>
+      <button id="submit" class="primary" type="button">Submit answer</button>
+      <span class="hint" id="submit-hint"></span>
+    </p>
+
+    <div class="explain" id="explain" hidden>
+      <p class="verdict-line" id="verdict-line"></p>
+      <div id="explanation"></div>
+      <ul class="notes" id="notes"></ul>
+      <p class="source" id="source"></p>
+    </div>
+
+    <button id="next" class="primary" type="button" hidden>Next</button>
+  </section>
+
+  <!-- ─────────────────────────  flashcards  ───────────────────────── -->
+  <section id="cards" hidden>
+    <div class="progress" id="cards-progress" aria-hidden="true"></div>
+
+    <p class="meta">
+      <span id="cards-counter"></span>
+      <span class="domain-tag" id="cards-domain"></span>
+      <span class="pick-tag" id="cards-category"></span>
+    </p>
+
+    <h2 id="cards-front"></h2>
+
+    <p class="submit-row" id="flip-row">
+      <button id="flip" class="primary" type="button">Show the answer</button>
+      <span class="hint">or <kbd>Space</kbd></span>
+    </p>
+
+    <div id="cards-answer" hidden>
+      <p class="card-service" id="cards-service"></p>
+      <div class="explain">
+        <div id="cards-back"></div>
+        <p class="versus" id="cards-versus" hidden></p>
+      </div>
+      <p class="source" id="cards-source"></p>
+
+      <div class="grade">
+        <button id="cards-got" class="primary" type="button">I knew it</button>
+        <button id="cards-missed" class="secondary" type="button">I didn't</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  results  ───────────────────────── -->
+  <section id="results" hidden>
+    <p class="meta"><span id="results-mode"></span><span class="timer" id="total-time"></span></p>
+    <h2 id="score"></h2>
+    <p class="scaled" id="scaled" hidden></p>
+    <p class="lede" id="verdict"></p>
+
+    <h3>By domain</h3>
+    <ul class="breakdown" id="breakdown"></ul>
+
+    <h3>Review</h3>
+    <ol class="review" id="review"></ol>
+
+    <div class="grade">
+      <button id="restart" class="primary" type="button">Run it again</button>
+      <button id="home" class="secondary" type="button">Back to the start</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Not affiliated with Amazon Web Services. Content lives in <code>notes.js</code>,
+  <code>questions.js</code> and <code>cards.js</code> — AWS changes constantly, so check anything
+  price-, limit- or quota-sensitive against the linked documentation.
+</footer>
+
+<script src="notes.js"></script>
+<script src="questions.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
