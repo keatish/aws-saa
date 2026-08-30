@@ -4,7 +4,7 @@ Study notes, practice questions and decision flashcards for the [AWS Certified S
 Associate](https://aws.amazon.com/certification/certified-solutions-architect-associate/) exam
 (SAA-C03).
 
-**Source:** https://github.com/keatish/aws-saa
+**Live:** https://aws-saa.keatish.workers.dev · **Source:** https://github.com/keatish/aws-saa
 
 SAA-C03 is **65 questions in 130 minutes**, scored 100–1000 with a **720 to pass**. Almost every
 question is a scenario: a workload, a constraint, and four services that would all technically work.
@@ -118,16 +118,17 @@ the domain filter and every keyboard shortcut.
 
 ## Deploying
 
-The repo is set up to run on Cloudflare Workers as an assets-only Worker — no `main`, no
-server-side code, no build step — but **the Cloudflare side is not connected yet**. `wrangler.jsonc`
-is the whole configuration and names the Worker `aws-saa`.
+Hosted on Cloudflare Workers as an assets-only Worker — no `main`, no server-side code, no build
+step. `wrangler.jsonc` is the whole configuration and names the Worker `aws-saa`.
 
-To ship it, either run `./deploy.sh` (which fetches wrangler via `npx` and needs a wrangler login),
-or connect this repo to Cloudflare Workers Builds in the dashboard so pushes to `main` deploy
-automatically. That connection is dashboard-only and cannot be made from the CLI. The dashboard
-Worker name must match `name` in `wrangler.jsonc`, and the dashboard build command should be left
-empty, because `build.command` in `wrangler.jsonc` already runs the checks and setting both would
-run them twice.
+**`git push` to `main` deploys.** The repo is connected to Cloudflare Workers Builds, which runs
+`npx wrangler deploy` on every push. To ship without pushing, run `./deploy.sh`.
+
+Nothing about the build is configured in the dashboard — the assets directory, the exclusions and
+the check gate all come from `wrangler.jsonc` and `.assetsignore`, so they travel with the repo. The
+dashboard build command is deliberately left empty, because `build.command` in `wrangler.jsonc`
+already runs the checks and setting both would run them twice. The dashboard Worker name must match
+`name` in `wrangler.jsonc` (both `aws-saa`) or the build fails.
 
 Which files reach the site is controlled by `.assetsignore`, which uses gitignore syntax and keeps
 `README.md`, `CLAUDE.md`, `test/`, `deploy.sh` and `.git` out. Unmatched paths return a real 404,

@@ -198,19 +198,23 @@ prose rewritten.
 ## Publication
 
 - **Source:** https://github.com/keatish/aws-saa (public, `main`).
-- **Site:** not deployed yet.
+- **Site:** https://aws-saa.keatish.workers.dev — Cloudflare **Workers**, assets-only,
+  Worker name `aws-saa`.
 
-`wrangler.jsonc` is written and names the Worker `aws-saa`, but **nothing is connected on the
-Cloudflare side**. Two ways to change that:
+**`git push` to `main` deploys.** Workers Builds is connected to `keatish/aws-saa` and runs
+`npx wrangler deploy` on every push to `main`.
 
-- `./deploy.sh` — a manual deploy through `npx wrangler`. It deliberately does *not* run the checks
-  itself, because `build.command` in `wrangler.jsonc` already does.
-- Connect the repo to Cloudflare Workers Builds in the dashboard, which makes `git push` to `main`
-  deploy. That connection is dashboard-only — it cannot be made or inspected from the CLI, and
-  `wrangler` gives no way to confirm it. To check a push really deployed, compare
-  `wrangler versions list --name aws-saa` before and after. Leave the dashboard build command empty:
-  `build.command` already runs the checks, and configuring both runs them twice. The dashboard
-  Worker name must match `name` in `wrangler.jsonc` or the build fails.
+That connection is dashboard-only — it cannot be made or inspected from the CLI. Note that
+`wrangler versions list --name aws-saa` does **not** cleanly identify it: a Workers Builds deploy
+reports its source as `Upload` or `Unknown (version_upload)`, the same as a local deploy, because
+the builder runs the same `wrangler deploy`. So do not read those strings as evidence either way.
+The reliable check that push-to-deploy still works is to push a commit and confirm a new version id
+appears with a later timestamp. Leave the dashboard build command empty: `build.command` already
+runs the checks, and configuring both runs them twice. The dashboard Worker name must match `name`
+in `wrangler.jsonc` or the build fails.
+
+`./deploy.sh` is the manual fallback for shipping uncommitted work. It is a thin wrapper and
+deliberately does *not* run the checks itself, because `build.command` already does.
 
 Three parts of `wrangler.jsonc` are load-bearing:
 
